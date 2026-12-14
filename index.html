@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <h3>추가금 없이,<br>기본 가격에 모두 포함</h3>
     </div>
     <ul>
-      <li><b>빠른 마감</b><span>보통 1일 내외이며, 연락이 수월하면 당일 마감까지 가능합니다.</span></li>
+      <li><b>빠른 마감</b><span>보통 1일 내외이며, 길어도 착수일로부터 3일 안에 마감합니다. 연락이 수월하면 당일 마감도 가능합니다.</span></li>
       <li><b>FBX · VRM 전달</b><span>성형·페이셜 작업은 원본 FBX와 VRM 파일로 전달합니다.</span></li>
     </ul>
   </section>
@@ -268,12 +268,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <div><b>물리 세팅</b><span>와루도·멜리고는 매지카 클로스, VSF는 스프링본으로 콜라이더까지 세팅합니다. VRChat은 상품 기본 피직스본을 사용합니다.</span></div>
       <div><b>옷장 · 파츠 ON/OFF</b><span>의상 전환 옷장과 모자·겉옷 끄기 같은 토글을 만들어 드립니다.</span></div>
     </div>
-  </section>
-
-  <!-- 셀프 견적 -->
-  <section id="quote" class="quote-sec">
-    <iframe id="quote-frame" src="quote.html" title="TONA 셀프 견적 계산기" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>
-    <p class="lead" style="margin-top:8px">복사한 견적은 아래 신청 양식의 <b>6. 셀프 견적</b> 칸에 붙여 넣어 주시기 바랍니다.</p>
   </section>
 
   <!-- 작업 순서 -->
@@ -318,6 +312,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
     <h3>협업 작가</h3>
     <p class="lead">함께 의뢰하시면 할인 혜택이 있습니다.</p>
     <ul class="collab" id="collab"></ul>
+  </section>
+
+  <!-- 셀프 견적 -->
+  <section id="quote" class="quote-sec">
+    <iframe id="quote-frame" src="quote.html" title="TONA 셀프 견적 계산기" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>
+    <p class="lead" style="margin-top:8px">복사한 견적은 바로 아래 신청 양식의 <b>6. 셀프 견적</b> 칸에 붙여 넣어 주시기 바랍니다.</p>
   </section>
 
   <!-- 신청 양식 -->
@@ -406,12 +406,15 @@ let NOTICES = [
   "의뢰자님의 취향/성격과 참고할 내용을 정확히 파악하기 위해 통화로 진행합니다.",
   "BOOTH에서 구매하신 아바타로 작업을 진행하며, 양측 구매가 기본입니다.",
   "제가 보유하지 않은 아바타는 기프트로 보내주셔야 합니다.",
-  "보내드린 작업물은 환불이 어렵습니다.",
+  "환불은 작업 시작 전 전액, 1차 수정 요청 전 50%이며, 컨펌 단계부터는 환불이 어렵습니다. BOOTH 선물하기로 받은 상품은 환불되지 않습니다.",
   "구매 시 저작권에 문제가 없는지 꼭 확인 바랍니다.",
   "작업 이후 발생하는 저작권/분쟁 문제는 지원이 어렵습니다.",
-  "작업 파일은 1달간 보관되며, 이후 수정사항이 없으면 삭제합니다.",
-  "컨펌은 작업 당 2회입니다.",
-  "제작한 작품은 작가 포트폴리오로 활용됩니다."
+  "작업 파일은 납품 후 6개월간 보관합니다. 받으신 파일은 꼭 따로 보관해 주시기 바랍니다.",
+  "수정은 기본 2회 무료이며, 작가 하자는 횟수와 상관없이 무료로 수정합니다. 하자가 아닌 수정은 3회째부터 회당 5천 원입니다.",
+  "제작한 작품은 작가 포트폴리오로 활용됩니다.",
+  "의상·헤어 세팅은 릴툰으로만 작업합니다. 물리는 와루도·멜리고는 매지카 클로스, VSF는 스프링본, VRChat은 상품 기본 피직스본을 사용합니다. (포이요미·닐로툰 미지원)",
+  "단독 작업은 최소 3만 원부터이며, 모든 작업은 아트머그 선결제로 진행합니다.",
+  "작업물의 재배포·재판매는 금지입니다. (무료 배포 포함)"
 ];
 
 let ADDONS = [
@@ -575,7 +578,7 @@ document.addEventListener("click", e => {
    아트머그 안에서는 iframe 전체가 펼쳐져 있어서 position:fixed가 화면에 붙지 않아요.
    그래서 부모 페이지가 보내 주는 스크롤 위치로 "지금 보이는 화면의 오른쪽 아래"를 계산해서 붙여요. */
 const remote = $("#remote");
-const secs = ["portfolio", "quote", "process", "apply", "sale"].map(id => document.getElementById(id));
+const secs = ["portfolio", "process", "quote", "apply", "sale"].map(id => document.getElementById(id));
 let view = null; // { top, bottom } : 지금 화면에 보이는 문서 범위
 function placeRemote() {
   let top, bottom;
