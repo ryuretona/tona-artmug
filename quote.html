@@ -56,6 +56,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 .min{color:var(--sub);font-size:13px;margin:6px 0 0;min-height:1em}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
 .btn.fill{background:var(--ink);color:#fff}
+a.btn{text-decoration:none}
+.btn[hidden]{display:none}
+.btn.ghost{border-color:transparent;color:var(--sub);min-height:40px;margin-top:4px}
 .fine{color:var(--sub);font-size:12px;margin:12px 0 0;line-height:1.6}
 .rules{list-style:none;margin:0;padding:0}
 .rules li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -175,7 +178,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
       <div class="total"><b>합계</b><span id="total">0원</span></div>
       <p class="min" id="min"></p>
       <button class="btn fill" type="button" id="copy">견적 내용 복사</button>
-      <button class="btn" type="button" id="reset">초기화</button>
+      <a class="btn" id="ask" href="https://forms.gle/1PcBjvH6EsY4VH589" target="_blank" rel="noopener">문의하기</a>
+      <button class="btn ghost" type="button" id="reset">초기화</button>
       <p class="fine">복사한 내용을 문의할 때 붙여 넣어 주세요. 참고 이미지는 문의에 함께 첨부해 주세요.</p>
     </aside>
   </div>
@@ -378,6 +382,8 @@ document.addEventListener("change", e => {
 });
 
 // 부모 페이지에 높이 알리기 (임베드용)
+// 아트머그 페이지(같은 주소 안)에 들어가 있을 때는 외부 문의 링크를 숨김
+(function(){ let inArtmug = false; try { inArtmug = window.parent !== window && !!window.parent.location.href; } catch(e) {} if (inArtmug) document.getElementById("ask").hidden = true; })();
 function post(){ try { parent.postMessage({type:"TONA_QUOTE_HEIGHT", h:document.documentElement.scrollHeight}, "*"); } catch(e){} }
 new ResizeObserver(post).observe(document.body);
 build();
