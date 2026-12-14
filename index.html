@@ -198,6 +198,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
   .two{gap:52px}
 }
 @media (prefers-reduced-motion:reduce){.shot img{transition:none}.toast{transition:none}}
+.quote-sec{padding-top:24px}
+#quote-frame{display:block;width:100%;border:0;height:1900px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -209,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
     <div>
       <h1 class="brand" id="h-title">TONA<br>Facial</h1>
       <p class="tag" id="h-sub">Original / Facial / Edit</p>
-      <p class="intro" id="h-intro">원화 기반 오리지널 헤드부터 BOOTH 아바타 성형, ARKit 페이셜까지 작업합니다.</p>
+      <p class="intro" id="h-intro">원화 기반 오리지널 헤드부터 BOOTH 아바타 성형, ARKit 페이셜, 의상·헤어 세팅까지 작업합니다.</p>
       <ul class="cred" id="h-cred">
         <li>게임학과 4년제 졸업</li>
         <li>게임 그래픽 스튜디오 근무</li>
@@ -217,6 +219,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <div class="btns">
         <a class="btn" href="#portfolio" data-goto>포트폴리오</a>
         <a class="btn" href="#process" data-goto>정보</a>
+        <a class="btn" href="#quote" data-goto>견적</a>
         <a class="btn fill" href="#apply" data-goto>신청</a>
         <a class="btn" href="#sale" data-goto>판매작</a>
       </div>
@@ -235,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
     </div>
     <ul>
       <li><b>빠른 마감</b><span>보통 1일 내외이며, 연락이 수월하면 당일 마감까지 가능합니다.</span></li>
-      <li><b>FBX · VRM 전달</b><span>원본 FBX와 VRM 파일로 전달합니다.</span></li>
+      <li><b>FBX · VRM 전달</b><span>성형·페이셜 작업은 원본 FBX와 VRM 파일로 전달합니다.</span></li>
     </ul>
   </section>
 
@@ -254,6 +257,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
     <div class="addons" id="addons"></div>
   </section>
 
+  <!-- 의상·헤어 세팅 -->
+  <section id="setting">
+    <h2>Setting</h2>
+    <h3>의상 · 헤어 세팅</h3>
+    <p class="lead">BOOTH 의상과 헤어를 아바타에 입히고, 옷장과 물리까지 세팅해 드립니다.</p>
+    <div class="svc">
+      <div><b>와루도 · VSF · VRChat</b><span>사용하시는 프로그램에 맞춰 세팅합니다. VRChat은 모듈러 아바타로 작업합니다.</span></div>
+      <div><b>릴툰 전용</b><span>셰이더는 릴툰으로만 작업합니다. 포이요미·닐로툰은 지원하지 않습니다.</span></div>
+      <div><b>매지카 클로스 물리</b><span>와루도·VSF는 매지카 클로스로 물리를 넣습니다. VRChat은 상품 기본 피직스본을 사용합니다.</span></div>
+      <div><b>옷장 · 파츠 ON/OFF</b><span>의상 전환 옷장과 모자·겉옷 끄기 같은 토글을 만들어 드립니다. 와루도는 웹 리모컨도 가능합니다.</span></div>
+    </div>
+  </section>
+
+  <!-- 셀프 견적 -->
+  <section id="quote" class="quote-sec">
+    <iframe id="quote-frame" src="quote.html" title="TONA 셀프 견적 계산기" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>
+    <p class="lead" style="margin-top:8px">복사한 견적은 아래 신청 양식의 <b>7. 셀프 견적</b> 칸에 붙여 넣어 주시기 바랍니다.</p>
+  </section>
+
   <!-- 작업 순서 -->
   <section id="process">
     <h2>Process</h2>
@@ -262,12 +284,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <li><i>1</i><b>문의</b><span>양식을 복사해 문의글로 보내 주시면 일정과 가능 여부를 안내합니다.</span></li>
       <li><i>2</i><b>아트머그 결제</b><span>일정 확인 후 아트머그에서 결제합니다.</span></li>
       <li><i>3</i><b>디스코드 상담</b><span>취향과 참고 자료를 통화로 꼼꼼히 확인합니다.</span></li>
-      <li><i>4</i><b>성형</b><span>작업 후 컨펌을 진행합니다.</span></li>
+      <li><i>4</i><b>성형 · 세팅</b><span>작업 후 컨펌을 진행합니다.</span></li>
       <li><i>5</i><b>페이셜</b><span>작업 후 컨펌을 진행합니다.</span></li>
-      <li><i>6</i><b>파일 전달</b><span>작업을 마친 뒤 FBX 또는 VRM 파일로 전달합니다.</span></li>
+      <li><i>6</i><b>파일 전달</b><span>성형·페이셜은 FBX 또는 VRM, 세팅 작업은 사용하시는 프로그램에 맞는 파일로 전달합니다.</span></li>
     </ol>
     <div class="fbx">
-      <p class="formats">전달 파일 · FBX / VRM</p>
+      <p class="formats">전달 파일 · 성형·페이셜: FBX / VRM · 의상·헤어 세팅: 프로그램에 맞는 파일</p>
       <div class="tip">
         <b>가능하면 FBX로 받아 두시는 것을 추천합니다</b>
         <p>대부분 VRM을 찾으시지만, FBX가 훨씬 보존성이 좋은 원본 파일입니다. 나중에 의상 작업을 하실 때도 얼마든지 수정할 수 있고 VRM으로 변환하기도 쉽습니다.</p>
@@ -306,22 +328,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
     <form class="form" id="form" autocomplete="off">
       <div class="field">
         <label for="f_item">1. 신청 항목</label>
-        <input id="f_item" placeholder="예: 원화 기반 성형 + 웃는 눈">
+        <input id="f_item" placeholder="예: 원화 기반 성형 + 웃는 눈 / 와루도 의상 2벌 세팅">
       </div>
       <div class="field">
         <label for="f_platform">2. 방송 닉네임 / 방송국 주소</label>
         <input id="f_platform" placeholder="예: 토나 / chzzk.naver.com/…">
       </div>
       <div class="field">
-        <label for="f_avatar">3. 사용하려는 아바타 BOOTH 링크</label>
-        <input id="f_avatar" inputmode="url" placeholder="https://booth.pm/...">
+        <label for="f_avatar">3. 아바타 · 의상 · 헤어 BOOTH 링크</label>
+        <textarea id="f_avatar" style="min-height:90px" placeholder="여러 개면 한 줄에 하나씩 적어 주세요.&#10;https://booth.pm/..."></textarea>
       </div>
       <div class="field">
-        <label for="f_format">4. 받으실 파일 형식</label>
+        <label for="f_format">4. 받으실 파일 형식 (성형·페이셜)</label>
         <select id="f_format">
           <option value="">선택</option>
           <option>FBX (추천)</option>
           <option>VRM</option>
+          <option>해당 없음 (의상·헤어 세팅만)</option>
         </select>
         <span class="hint">FBX는 원본 파일이라 나중에 수정하거나 VRM으로 변환하기 쉽습니다.</span>
       </div>
@@ -333,6 +356,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <div class="field full">
         <label for="f_note">6. 기타 문의 / 당부사항</label>
         <textarea id="f_note" style="min-height:90px"></textarea>
+      </div>
+      <div class="field full">
+        <label for="f_quote">7. 셀프 견적 <span class="hint">위 셀프 견적에서 복사한 내용을 붙여 넣어 주세요. (선택)</span></label>
+        <textarea id="f_quote" style="min-height:110px"></textarea>
       </div>
       <p class="warn">결제 전에는 연락처를 적지 말아 주시기 바랍니다.</p>
       <div class="actions">
@@ -362,6 +389,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
 <nav class="remote" id="remote" aria-label="바로가기">
   <a href="#portfolio" data-goto data-sec="portfolio">포트폴리오</a>
   <a href="#process" data-goto data-sec="process">정보</a>
+  <a href="#quote" data-goto data-sec="quote">견적</a>
   <a href="#apply" data-goto data-sec="apply" class="go">신청</a>
   <a href="#sale" data-goto data-sec="sale">판매작</a>
   <a href="#top" data-goto class="up" aria-label="맨 위로">↑</a>
@@ -557,7 +585,7 @@ document.addEventListener("click", e => {
    아트머그 안에서는 iframe 전체가 펼쳐져 있어서 position:fixed가 화면에 붙지 않아요.
    그래서 부모 페이지가 보내 주는 스크롤 위치로 "지금 보이는 화면의 오른쪽 아래"를 계산해서 붙여요. */
 const remote = $("#remote");
-const secs = ["portfolio", "process", "apply", "sale"].map(id => document.getElementById(id));
+const secs = ["portfolio", "quote", "process", "apply", "sale"].map(id => document.getElementById(id));
 let view = null; // { top, bottom } : 지금 화면에 보이는 문서 범위
 function placeRemote() {
   let top, bottom;
@@ -589,18 +617,29 @@ placeRemote();
 
 
 
+/* 셀프 견적 iframe 높이 맞추기 */
+window.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.type !== "TONA_QUOTE_HEIGHT" || e.origin !== location.origin) return;
+  const f = document.getElementById("quote-frame");
+  let h = 0;
+  try { h = Math.ceil(f.contentDocument.body.getBoundingClientRect().height); } catch (err) { h = Math.ceil(Number(d.h) || 0); }
+  if (f && h > 200 && Math.abs(f.offsetHeight - h) > 2) { f.style.height = h + "px"; if (typeof sendHeight === "function") sendHeight(); }
+});
+
 /* 신청 양식 */
 const val = id => ($("#" + id)?.value || "").trim() || "없음";
 function formText() {
   return [
-    "[TONA Facial 작업 신청]",
+    "[TONA 작업 신청]",
     "", "1. 신청 항목", "- " + val("f_item"),
     "", "2. 방송 닉네임 / 방송국 주소", "- " + val("f_platform"),
-    "", "3. 아바타 BOOTH 링크", "- " + val("f_avatar"),
+    "", "3. 아바타 · 의상 · 헤어 BOOTH 링크", "- " + val("f_avatar"),
     "", "4. 받을 파일 형식", "- " + val("f_format"),
     "", "5. 원하는 얼굴 / 캐릭터 느낌", "- " + val("f_vibe"),
     "  (참고 이미지는 이 문의글에 첨부했습니다)",
-    "", "6. 기타 문의 / 당부사항", "- " + val("f_note")
+    "", "6. 기타 문의 / 당부사항", "- " + val("f_note"),
+    "", "7. 셀프 견적", val("f_quote")
   ].join("\n");
 }
 const toast = $("#toast"); let tt;
