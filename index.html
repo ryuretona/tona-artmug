@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
   <!-- 셀프 견적 -->
   <section id="quote" class="quote-sec">
     <iframe id="quote-frame" src="quote.html" title="TONA 셀프 견적 계산기" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>
-    <p class="lead" style="margin-top:8px">복사한 견적은 아래 신청 양식의 <b>7. 셀프 견적</b> 칸에 붙여 넣어 주시기 바랍니다.</p>
+    <p class="lead" style="margin-top:8px">복사한 견적은 아래 신청 양식의 <b>6. 셀프 견적</b> 칸에 붙여 넣어 주시기 바랍니다.</p>
   </section>
 
   <!-- 작업 순서 -->
@@ -334,31 +334,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
         <label for="f_platform">2. 방송 닉네임 / 방송국 주소</label>
         <input id="f_platform" placeholder="예: 토나 / chzzk.naver.com/…">
       </div>
-      <div class="field">
+      <div class="field full">
         <label for="f_avatar">3. 아바타 · 의상 · 헤어 BOOTH 링크</label>
         <textarea id="f_avatar" style="min-height:90px" placeholder="여러 개면 한 줄에 하나씩 적어 주세요.&#10;https://booth.pm/..."></textarea>
       </div>
-      <div class="field">
-        <label for="f_format">4. 받으실 파일 형식 (성형·페이셜)</label>
-        <select id="f_format">
-          <option value="">선택</option>
-          <option>FBX (추천)</option>
-          <option>VRM</option>
-          <option>해당 없음 (의상·헤어 세팅만)</option>
-        </select>
-        <span class="hint">FBX는 원본 파일이라 나중에 수정하거나 VRM으로 변환하기 쉽습니다.</span>
-      </div>
       <div class="field full">
-        <label for="f_vibe">5. 원하는 얼굴 / 캐릭터 느낌 <span class="hint">살리고 싶은 부분이나 분위기를 자유롭게 적어 주시기 바랍니다.</span></label>
+        <label for="f_vibe">4. 원하는 얼굴 / 캐릭터 느낌 <span class="hint">살리고 싶은 부분이나 분위기를 자유롭게 적어 주시기 바랍니다.</span></label>
         <textarea id="f_vibe" placeholder="예: 눈매는 날카롭게, 전체 분위기는 차분하게"></textarea>
         <p class="attach">참고 이미지는 양식을 복사한 뒤 아트머그 문의글에 직접 첨부해 주시기 바랍니다. 여러 장 첨부하셔도 됩니다.</p>
       </div>
       <div class="field full">
-        <label for="f_note">6. 기타 문의 / 당부사항</label>
+        <label for="f_note">5. 기타 문의 / 당부사항</label>
         <textarea id="f_note" style="min-height:90px"></textarea>
       </div>
       <div class="field full">
-        <label for="f_quote">7. 셀프 견적 <span class="hint">위 셀프 견적에서 복사한 내용을 붙여 넣어 주세요. (선택)</span></label>
+        <label for="f_quote">6. 셀프 견적 <span class="hint">위 셀프 견적에서 복사한 내용을 붙여 넣어 주세요. (선택)</span></label>
         <textarea id="f_quote" style="min-height:110px"></textarea>
       </div>
       <p class="warn">결제 전에는 연락처를 적지 말아 주시기 바랍니다.</p>
@@ -635,11 +625,10 @@ function formText() {
     "", "1. 신청 항목", "- " + val("f_item"),
     "", "2. 방송 닉네임 / 방송국 주소", "- " + val("f_platform"),
     "", "3. 아바타 · 의상 · 헤어 BOOTH 링크", "- " + val("f_avatar"),
-    "", "4. 받을 파일 형식", "- " + val("f_format"),
-    "", "5. 원하는 얼굴 / 캐릭터 느낌", "- " + val("f_vibe"),
+    "", "4. 원하는 얼굴 / 캐릭터 느낌", "- " + val("f_vibe"),
     "  (참고 이미지는 이 문의글에 첨부했습니다)",
-    "", "6. 기타 문의 / 당부사항", "- " + val("f_note"),
-    "", "7. 셀프 견적", val("f_quote")
+    "", "5. 기타 문의 / 당부사항", "- " + val("f_note"),
+    "", "6. 셀프 견적", val("f_quote")
   ].join("\n");
 }
 const toast = $("#toast"); let tt;
