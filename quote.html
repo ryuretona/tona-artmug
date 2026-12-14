@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
           <h2>작업 종류</h2>
           <p class="gnote">릴툰만 작업합니다. (포이요미·닐로툰 미지원)</p>
           <div class="seg" id="plat">
-            <button type="button" data-p="warudo" aria-pressed="true">와루도</button>
+            <button type="button" data-p="warudo" aria-pressed="true">와루도 · 멜리고</button>
             <button type="button" data-p="vsf" aria-pressed="false">VSF</button>
             <button type="button" data-p="vrc" aria-pressed="false">VRChat</button>
           </div>
@@ -113,8 +113,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
           <div id="g-wear"></div>
         </div>
         <div class="group" id="grp-phys">
-          <h2>물리 (매지카 클로스)</h2>
-          <p class="gnote">매지카 클로스로만 작업합니다. 처음 1회 최초 세팅비가 붙습니다.</p>
+          <h2 id="phys-h">물리 (매지카 클로스)</h2>
+          <p class="gnote" id="phys-note">와루도 · 멜리고는 매지카 클로스로 작업합니다. 처음 1회 콜라이더를 포함한 최초 세팅비가 붙습니다.</p>
           <div id="g-phys"></div>
         </div>
         <div class="group" id="grp-vrcphys" hidden>
@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
         </ul></div>
         <div class="group"><h2>이전 작업 아바타 · 파일 보관</h2><ul class="rules">
           <li>단독 작업은 최소 3만 원부터입니다.</li>
-          <li>TONA가 작업한 아바타는 최초 작업비와 매지카 최초 세팅비를 다시 받지 않습니다. 다른 작가가 작업한 아바타는 신규 작업으로 진행됩니다.</li>
+          <li>TONA가 작업한 아바타는 최초 작업비와 물리 최초 세팅비(매지카·스프링본)를 다시 받지 않습니다. 다른 작가가 작업한 아바타는 신규 작업으로 진행됩니다.</li>
           <li>작업 파일은 납품 후 6개월간 보관합니다. 받으신 파일은 꼭 따로 보관해 주세요. 보관 기간이 지난 후에는 보내 주신 납품 파일로 작업하며, 파일이 없으면 신규 작업으로 진행됩니다.</li>
         </ul></div>
         <div class="group"><h2>사용 범위</h2><ul class="rules">
@@ -205,7 +205,7 @@ const FACEOPT = [
 ];
 
 // ---- 의상·헤어 ----
-const PR = { // [와루도·VSF, VRChat]
+const PR = { // [와루도·멜리고·VSF, VRChat] (물리는 PHYSPR)
   first:[35000,25000], hair:[7000,4000], cloth:[7000,4000], merge:[15000,15000], nondedi:[18000,18000],
   closet:[4000,2000], onoff:[4000,2000], magicaFirst:[18000,0], magica:[7000,0],
   recolor:[3000,3000], texN:[9000,9000], texH:[28000,28000], remote:[18000,0], guide:[35000,0]
@@ -220,6 +220,7 @@ const WEAR = [
   {id:"colorH", name:"색 변경 옷장 · 헤어", sub:"같은 헤어를 다른 색으로 하나 더 넣어 옷장에서 선택 (메쉬·물리 공유)", type:"num"},
   {id:"colorC", name:"색 변경 옷장 · 의상", sub:"같은 의상을 다른 색으로 하나 더 넣어 옷장에서 선택 (메쉬·물리 공유)", type:"num"},
 ];
+const PHYSPR = { warudo:{first:18000, each:7000, name:"매지카"}, vsf:{first:15000, each:5000, name:"스프링본"} };
 const PHYS = [{id:"magica", name:"매지카 물리 적용", sub:"물리를 넣을 항목 수", type:"num"}];
 const TEX = [
   {id:"recolor", name:"색감 재조정", sub:"이미 맞춘 색을 다시 바꾸거나 여러 개를 한꺼번에 다시 조정, 개당", type:"num"},
@@ -235,6 +236,7 @@ const pi = () => S.plat === "vrc" ? 1 : 0;
 const wearPrice = id => {
   if (id === "colorH") return Math.round(PR.hair[pi()]/2);
   if (id === "colorC") return Math.round(PR.cloth[pi()]/2);
+  if (id === "magica") return (PHYSPR[S.plat]||PHYSPR.warudo).each;
   return PR[id][pi()];
 };
 
@@ -254,7 +256,7 @@ function build(){
      <div class="row" id="r-tonaFace"><input class="chk" type="checkbox" id="c-tonaFace" ${S.tonaFace?"checked":""}><label class="name" for="c-tonaFace"><b>이미 TONA 페이셜 작업을 받은 아바타입니다</b></label></div>`;
   document.getElementById("g-faceopt").innerHTML = FACEOPT.map(it => rowHTML(it, it.price)).join("");
   document.getElementById("g-return").innerHTML =
-    `<div class="row"><input class="chk" type="checkbox" id="c-ret" ${S.ret?"checked":""}><label class="name" for="c-ret"><b>TONA가 작업했던 아바타입니다</b><span>최초 작업비·매지카 최초 세팅비가 빠집니다</span></label></div>`;
+    `<div class="row"><input class="chk" type="checkbox" id="c-ret" ${S.ret?"checked":""}><label class="name" for="c-ret"><b>TONA가 작업했던 아바타입니다</b><span>최초 작업비·물리 최초 세팅비가 빠집니다</span></label></div>`;
   ["wear","phys","tex","warudo"].forEach(g => {
     const list = {wear:WEAR, phys:PHYS, tex:TEX, warudo:WARUDO}[g];
     document.getElementById("g-"+g).innerHTML = list.map(it => rowHTML(it, wearPrice(it.id))).join("");
@@ -278,7 +280,7 @@ function calc(){
   const vrc = S.plat === "vrc", warudo = S.plat === "warudo";
   const any = [...WEAR, ...PHYS, ...TEX, ...WARUDO].some(it => (S.v[it.id]||0) > 0 && !(vrc && (it.id==="magica"||it.id==="remote"||it.id==="guide")) && !(!warudo && (it.id==="remote"||it.id==="guide")));
   if (any){
-    const platName = {warudo:"와루도", vsf:"VSF", vrc:"VRChat"}[S.plat];
+    const platName = {warudo:"와루도 · 멜리고", vsf:"VSF", vrc:"VRChat"}[S.plat];
     if (!S.ret) wear.push([`최초 작업비 (${platName})`, PR.first[pi()]]);
     [...WEAR, ...TEX].forEach(it => {
       const n = S.v[it.id]||0; if (!n) return;
@@ -287,8 +289,9 @@ function calc(){
     if (!vrc){
       const m = S.v.magica||0;
       if (m){
-        if (!S.ret) wear.push(["매지카 최초 세팅", PR.magicaFirst[0]]);
-        wear.push([`매지카 물리 ×${m}`, PR.magica[0]*m]);
+        const ph = PHYSPR[S.plat];
+        if (!S.ret) wear.push([`${ph.name} 최초 세팅 (콜라이더 포함)`, ph.first]);
+        wear.push([`${ph.name} 물리 ×${m}`, ph.each*m]);
       }
     }
     if (warudo) WARUDO.forEach(it => { if (S.v[it.id]) wear.push([it.name, PR[it.id][0]]); });
@@ -296,7 +299,7 @@ function calc(){
   let total = [...face, ...wear].reduce((a, x) => a + x[1], 0);
   let minNote = "";
   if (total > 0 && total < 30000){ minNote = "단독 작업 최소 금액 3만 원이 적용됩니다."; total = 30000; }
-  return {face, wear, total, minNote, platName:{warudo:"와루도", vsf:"VSF", vrc:"VRChat"}[S.plat]};
+  return {face, wear, total, minNote, platName:{warudo:"와루도 · 멜리고", vsf:"VSF", vrc:"VRChat"}[S.plat]};
 }
 
 function refresh(){
@@ -305,6 +308,13 @@ function refresh(){
   document.getElementById("grp-phys").hidden = vrc;
   document.getElementById("grp-vrcphys").hidden = !vrc;
   document.getElementById("grp-warudo").hidden = !warudo;
+  if (!vrc){
+    const ph = PHYSPR[S.plat];
+    document.getElementById("phys-h").textContent = warudo ? "물리 (매지카 클로스)" : "물리 (스프링본)";
+    document.getElementById("phys-note").textContent = (warudo ? "와루도 · 멜리고는 매지카 클로스로" : "VSF는 스프링본으로") + ` 작업합니다. 처음 1회 콜라이더를 포함한 최초 세팅비 ${won(ph.first)}이 붙습니다.`;
+    const lb = document.querySelector('label[for="c-magica"] b, #r-magica .name b');
+    if (lb) lb.textContent = ph.name + " 물리 적용";
+  }
   [...WEAR, ...PHYS, ...TEX, ...WARUDO].forEach(it => {
     const el = document.getElementById("pr-"+it.id); if (!el) return;
     const p = wearPrice(it.id);
