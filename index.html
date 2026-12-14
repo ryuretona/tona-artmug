@@ -280,15 +280,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
       <li><i>3</i><b>디스코드 상담</b><span>취향과 참고 자료를 통화로 꼼꼼히 확인합니다.</span></li>
       <li><i>4</i><b>성형 · 세팅</b><span>작업 후 컨펌을 진행합니다.</span></li>
       <li><i>5</i><b>페이셜</b><span>작업 후 컨펌을 진행합니다.</span></li>
-      <li><i>6</i><b>파일 전달</b><span>성형·페이셜은 FBX와 VRM, 세팅 작업은 사용하시는 프로그램에 맞는 파일로 전달합니다.</span></li>
+      <li><i>6</i><b>파일 전달</b><span>완성된 파일을 전달합니다.</span></li>
     </ol>
-    <div class="fbx">
-      <p class="formats">전달 파일 · 성형·페이셜: FBX / VRM · 의상·헤어 세팅: 프로그램에 맞는 파일</p>
-      <div class="tip">
-        <b>FBX 파일은 꼭 보관해 두시기 바랍니다</b>
-        <p>VRM보다 FBX가 훨씬 보존성이 좋은 원본 파일입니다. 나중에 의상 작업이나 수정을 하실 때도 FBX가 있어야 편하고, VRM으로 다시 변환하기도 쉽습니다.</p>
-      </div>
-    </div>
   </section>
 
   <!-- 공지 -->
@@ -339,8 +332,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);fon
         <textarea id="f_avatar" style="min-height:90px" placeholder="여러 개면 한 줄에 하나씩 적어 주세요.&#10;https://booth.pm/..."></textarea>
       </div>
       <div class="field full">
-        <label for="f_vibe">4. 원하는 얼굴 / 캐릭터 느낌 <span class="hint">살리고 싶은 부분이나 분위기를 자유롭게 적어 주시기 바랍니다.</span></label>
-        <textarea id="f_vibe" placeholder="예: 눈매는 날카롭게, 전체 분위기는 차분하게"></textarea>
+        <label for="f_vibe">4. 원하는 느낌 · 요청 사항 <span class="hint">성형은 살리고 싶은 부분이나 분위기를, 세팅은 옷장 구성이나 색 등 원하시는 내용을 자유롭게 적어 주시기 바랍니다.</span></label>
+        <textarea id="f_vibe" placeholder="예: 눈매는 날카롭게, 전체 분위기는 차분하게 / 의상 3벌 옷장으로, 헤어는 분홍색으로"></textarea>
         <p class="attach">참고 이미지는 양식을 복사한 뒤 아트머그 문의글에 직접 첨부해 주시기 바랍니다. 여러 장 첨부하셔도 됩니다.</p>
       </div>
       <div class="field full">
@@ -628,7 +621,7 @@ function formText() {
     "", "1. 신청 항목", "- " + val("f_item"),
     "", "2. 방송 닉네임 / 방송국 주소", "- " + val("f_platform"),
     "", "3. 아바타 · 의상 · 헤어 BOOTH 링크", "- " + val("f_avatar"),
-    "", "4. 원하는 얼굴 / 캐릭터 느낌", "- " + val("f_vibe"),
+    "", "4. 원하는 느낌 · 요청 사항", "- " + val("f_vibe"),
     "  (참고 이미지는 이 문의글에 첨부했습니다)",
     "", "5. 기타 문의 / 당부사항", "- " + val("f_note"),
     "", "6. 셀프 견적", val("f_quote")
