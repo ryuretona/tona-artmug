@@ -122,8 +122,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
           <p class="gnote">VRChat은 상품 기본 피직스본을 사용하며 물리 비용이 없습니다.</p>
         </div>
         <div class="group">
-          <h2>텍스처 수정</h2>
-          <p class="gnote">릴툰 색감 조정은 무료입니다. 텍스처를 직접 칠해야 할 때만 해당합니다.</p>
+          <h2>색 · 텍스처</h2>
+          <p class="gnote">처음 요청하신 색으로 맞추는 릴툰 색감 조정은 무료입니다.</p>
           <div id="g-tex"></div>
         </div>
         <div class="group" id="grp-warudo">
@@ -141,6 +141,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
         <div class="group"><h2>수정</h2><ul class="rules">
           <li>수정은 기본 2회 무료이며, 작가 하자는 횟수와 상관없이 무료입니다.</li>
           <li>하자가 아닌 수정은 3회째부터 회당 5천 원입니다.</li>
+          <li>처음 요청하신 색으로 맞추는 릴툰 색감 조정은 무료이며, 이후 색을 다시 바꾸거나 여러 항목을 한꺼번에 다시 조정하는 경우 항목당 3천 원이 추가됩니다.</li>
           <li>수정은 처음 요청하신 내용 안에서의 조정만 해당합니다. 텍스처 수정·항목 추가 같은 새 작업은 항목별로 계산하며, 여러 개를 한 번에 요청하셔도 수정 1회로 보지 않습니다.</li>
           <li>납품 후 7일까지는 남은 수정 횟수를 사용하실 수 있습니다. 이후의 수정은 새 작업으로 보며, 가격표 항목 또는 건당 5천 원으로 계산합니다(단독 작업 최소 3만 원).</li>
           <li>작가 하자는 납품 후 1개월간 무료로 수정합니다. 프로그램 업데이트로 생긴 문제는 하자에 해당하지 않습니다.</li>
@@ -207,7 +208,7 @@ const FACEOPT = [
 const PR = { // [와루도·VSF, VRChat]
   first:[35000,25000], hair:[7000,4000], cloth:[7000,4000], merge:[15000,15000], nondedi:[18000,18000],
   closet:[4000,2000], onoff:[4000,2000], magicaFirst:[18000,0], magica:[7000,0],
-  texN:[9000,9000], texH:[28000,28000], remote:[18000,0], guide:[35000,0]
+  recolor:[3000,3000], texN:[9000,9000], texH:[28000,28000], remote:[18000,0], guide:[35000,0]
 };
 const WEAR = [
   {id:"hair", name:"헤어", sub:"개수", type:"num"},
@@ -216,11 +217,12 @@ const WEAR = [
   {id:"merge", name:"헤어 병합", sub:"헤어 2개를 블렌더로 합치기 (헤어 1개로 계산)", type:"num"},
   {id:"closet", name:"옷장 기능", sub:"옷장에 넣을 항목 수", type:"num"},
   {id:"onoff", name:"파츠 ON/OFF", sub:"모자·겉옷 끄기 등, 개당", type:"num"},
-  {id:"colorH", name:"색상 추가 · 헤어", sub:"원래 색을 남기고 색 버전 추가, 헤어 정가의 절반", type:"num"},
-  {id:"colorC", name:"색상 추가 · 의상", sub:"원래 색을 남기고 색 버전 추가, 의상 정가의 절반", type:"num"},
+  {id:"colorH", name:"색 변경 옷장 · 헤어", sub:"같은 헤어를 다른 색으로 하나 더 넣어 옷장에서 선택 (메쉬·물리 공유)", type:"num"},
+  {id:"colorC", name:"색 변경 옷장 · 의상", sub:"같은 의상을 다른 색으로 하나 더 넣어 옷장에서 선택 (메쉬·물리 공유)", type:"num"},
 ];
 const PHYS = [{id:"magica", name:"매지카 물리 적용", sub:"물리를 넣을 항목 수", type:"num"}];
 const TEX = [
+  {id:"recolor", name:"색감 재조정", sub:"이미 맞춘 색을 다시 바꾸거나 여러 개를 한꺼번에 다시 조정, 개당", type:"num"},
   {id:"texN", name:"텍스처 수정 · 보통", sub:"그라데이션·브릿지 염색, 로고·무늬 지우기, 간단한 패턴·글자", type:"num"},
   {id:"texH", name:"텍스처 수정 · 고급", sub:"원화 보고 다시 칠하기, 손그림 디테일, 여러 파츠 새로 칠하기", type:"num"},
 ];
