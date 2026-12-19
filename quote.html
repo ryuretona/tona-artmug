@@ -66,6 +66,16 @@ a.btn{text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:820px){.layout{grid-template-columns:1fr}.sum{position:static}}
+.collab-sec{margin-top:56px;border-top:2px solid var(--ink);padding-top:22px}
+.collab-sec[hidden]{display:none}
+.collab-sec h2{font-size:20px;font-weight:500;margin:0}
+.collab{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.collab b{font-weight:500}
+.collab .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.collab .thumbs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--soft)}
+.collab span{color:var(--sub);font-size:15px}
+.collab a{font-size:14px;color:var(--sub)}
+@media (max-width:820px){.collab{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -183,6 +193,11 @@ a.btn{text-decoration:none}
       <p class="fine">복사한 내용을 문의할 때 붙여 넣어 주세요. 참고 이미지는 문의에 함께 첨부해 주세요.</p>
     </aside>
   </div>
+  <section class="collab-sec" id="collab-sec" hidden>
+    <h2>협업 작가</h2>
+    <p class="lead">함께 의뢰하시면 할인 혜택이 있습니다.</p>
+    <ul class="collab" id="collab"></ul>
+  </section>
 </div>
 <div class="toast" id="toast">견적 내용을 복사했습니다</div>
 
@@ -382,6 +397,30 @@ document.addEventListener("change", e => {
 });
 
 // 부모 페이지에 높이 알리기 (임베드용)
+// 협업 작가 (Wix 등 아트머그 밖에서만 표시). 구글 시트 collab 탭을 읽고, wix_link가 있으면 그 주소로 연결
+(function(){
+  let inArtmug = false; try { inArtmug = window.parent !== window && !!window.parent.location.href; } catch(e) {}
+  if (inArtmug) return;
+  const SHEET_ID = "1cHT3yYiscbmTz1Cx7nlaeiDWNrTc2WAesm3Am3lQlQw";
+  let list = [
+    { name:"야옴", desc:"닐로툰 작업 의뢰 시 2만원 할인", link:"https://www.yaom-portfolio.com/", imgs:["https://artmugfile2.cafe24.com/image/goods_img1/5/51184.jpg","https://artmugfile2.cafe24.com/image/goods_img1/5/51184B.jpg","https://artmugfile2.cafe24.com/image/goods_img1/5/51184C.jpg"] },
+    { name:"나하로", desc:"원화 작업 시 1만원 할인", link:"https://artmug.kr/index.php?channel=view&uid=59595", imgs:["1cTdzaWd8ImtNFScaF9UD7U93gVDaA8Ad","1RZ8yOmM-rhqLii0XiqIdfJKD_Q10HpUP","1pnynLR4WftEWWKMwHWH168pvN6ZJu5jm"] }
+  ];
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const img = v => { const m = String(v).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/); const id = m ? m[1] : (/^https?:/.test(v) ? "" : v); return id ? "https://lh3.googleusercontent.com/d/" + id + "=w360-rj" : v; };
+  const draw = () => {
+    document.getElementById("collab").innerHTML = list.map(c =>
+      `<li><b>${esc(c.name)} 작가님</b><div class="thumbs">${c.imgs.map((i,n) => `<img src="${esc(img(i))}" alt="${esc(c.name)} 작가님 샘플 ${n+1}" loading="lazy">`).join("")}</div><span>${esc(c.desc)}</span>${c.link ? ` · <a href="${esc(c.link)}" target="_blank" rel="noopener">작가 페이지 보기</a>` : ""}</li>`).join("");
+    document.getElementById("collab-sec").hidden = false; post();
+  };
+  draw();
+  const csv = t => { const rows = []; let r = [], f = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"' && t[i+1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; } else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; } else if (c === "\n") { r.push(f); rows.push(r); r = []; f = ""; } else if (c !== "\r") f += c; } if (f || r.length) { r.push(f); rows.push(r); } return rows; };
+  fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=collab`, {cache:"no-store"}).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    const [head, ...rows] = csv(t); const k = head.map(h => h.trim().toLowerCase());
+    const o = rows.map(r => Object.fromEntries(k.map((h,i) => [h, (r[i] ?? "").trim()]))).filter(x => x.name && String(x.show).toUpperCase() !== "FALSE").sort((a,b) => (+a.order||0) - (+b.order||0));
+    if (o.length) { list = o.map(x => ({ name:x.name, desc:x.desc, link:x.wix_link || x.link, imgs:[x.thumb1,x.thumb2,x.thumb3].filter(Boolean) })); draw(); }
+  }).catch(() => {});
+})();
 // 아트머그 페이지(같은 주소 안)에 들어가 있을 때는 외부 문의 링크를 숨김
 (function(){ let inArtmug = false; try { inArtmug = window.parent !== window && !!window.parent.location.href; } catch(e) {} if (inArtmug) document.getElementById("ask").hidden = true; })();
 function post(){ try { parent.postMessage({type:"TONA_QUOTE_HEIGHT", h:document.documentElement.scrollHeight}, "*"); } catch(e){} }
