@@ -248,7 +248,7 @@ const TEX = [
   {id:"texH", name:"텍스처 수정 · 고급", sub:"원화 보고 다시 칠하기, 손그림 디테일, 여러 파츠 새로 칠하기", type:"num"},
 ];
 const WARUDO = [
-  {id:"pofu", name:"와루도 포스트프로세싱 세팅", sub:"심도·블룸·색감·림 색을 방송 화면에 맞춰 조정 (장면 1개, 배경 파일은 직접 준비)", type:"chk"},
+  {id:"pofu", name:"와루도 포스트프로세싱 세팅", sub:"심도·블룸·색감·림 색을 방송 화면에 맞춰 조정 (장면 1개, 배경 파일은 직접 준비). 이것만 맡기시면 최초 작업비가 없습니다", type:"chk"},
   {id:"pofuScene", name:"장면 · 분위기 추가", sub:"낮/밤 등 포스트프로세싱 장면 추가, 개당", type:"num"},
   {id:"guide", name:"와루도 사용법 가이드", sub:"1:1 사용법 안내", type:"chk"},
 ];
@@ -302,7 +302,9 @@ function calc(){
   const any = [...WEAR, ...PHYS, ...TEX, ...WARUDO].some(it => (S.v[it.id]||0) > 0 && !(vrc && (it.id==="magica"||WARUDO.includes(it))) && !(!warudo && WARUDO.includes(it)));
   if (any){
     const platName = {warudo:"와루도 · 멜리고", vsf:"VSF", vrc:"VRChat"}[S.plat];
-    if (!S.ret) wear.push([`최초 작업비 (${platName})`, PR.first[pi()]]);
+    // 포스트프로세싱만 맡기는 경우에는 최초 작업비를 받지 않음
+    const onlyPost = warudo && ![...WEAR, ...PHYS, ...TEX, ...WARUDO].some(it => (S.v[it.id]||0) > 0 && it.id !== "pofu" && it.id !== "pofuScene");
+    if (!S.ret && !onlyPost) wear.push([`최초 작업비 (${platName})`, PR.first[pi()]]);
     [...WEAR, ...TEX].forEach(it => {
       const n = S.v[it.id]||0; if (!n) return;
       wear.push([`${it.name} ×${n}`, wearPrice(it.id)*n]);
