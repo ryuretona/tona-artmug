@@ -212,8 +212,9 @@ const BASE = [
   {id:"facial", name:"페이셜", sub:"ARKit 52 블렌드쉐입", price:250000},
   {id:"orig", name:"오리지널 헤드", sub:"원화 기반 신규 제작 · 페이셜 포함", price:700000},
 ];
+// 성형은 기본 작업 칸에 표시. 페이셜과 함께 고를 수 있고, 오리지널 헤드에는 더하지 않음
+const SURGERY = {id:"surgery", name:"성형", sub:"BOOTH 아바타를 블렌더로 성형", price:100000, type:"chk"};
 const FACEOPT = [
-  {id:"surgery", name:"성형", sub:"BOOTH 아바타를 블렌더로 성형", price:100000, type:"chk"},
   {id:"eyetex", name:"눈 오리지널 텍스쳐", price:40000, type:"chk"},
   {id:"ppoing", name:"뽀잉눈", sub:"눈을 감을 때마다 눈동자가 일렁임", price:20000, type:"chk"},
   {id:"smile", name:"웃는 눈", sub:"눈 감는 방식 분리", price:20000, type:"chk"},
@@ -270,8 +271,10 @@ function rowHTML(it, price, group){
 }
 
 function build(){
-  document.getElementById("g-base").innerHTML = BASE.map(b =>
-    `<div class="row"><input class="chk" type="radio" name="base" id="b-${b.id}" value="${b.id}" ${S.base===b.id?"checked":""}><label class="name" for="b-${b.id}"><b>${b.name}</b>${b.sub?`<span>${b.sub}</span>`:""}</label><span class="price">${b.price?won(b.price):""}</span></div>`).join("");
+  const baseRow = b =>
+    `<div class="row"><input class="chk" type="checkbox" data-base="${b.id}" id="b-${b.id}" ${S.base===b.id?"checked":""}><label class="name" for="b-${b.id}"><b>${b.name}</b>${b.sub?`<span>${b.sub}</span>`:""}</label><span class="price">${won(b.price)}</span></div>`;
+  const [facial, orig] = ["facial","orig"].map(id => BASE.find(b => b.id === id));
+  document.getElementById("g-base").innerHTML = baseRow(facial) + rowHTML(SURGERY, SURGERY.price) + baseRow(orig);
   document.getElementById("g-mmd").innerHTML =
     `<div class="row"><input class="chk" type="checkbox" id="c-mmd" ${S.mmd?"checked":""}><label class="name" for="c-mmd"><b>MMD 대응</b><span id="mmd-sub"></span></label><span class="price" id="pr-mmd"></span></div>
      <div class="row" id="r-tonaFace"><input class="chk" type="checkbox" id="c-tonaFace" ${S.tonaFace?"checked":""}><label class="name" for="c-tonaFace"><b>이미 TONA 페이셜 작업을 받은 아바타입니다</b></label></div>`;
@@ -291,8 +294,8 @@ function calc(){
   const face = [], wear = [];
   const b = BASE.find(x => x.id === S.base);
   if (b && b.price) face.push([b.name, b.price]);
+  if (S.v.surgery && S.base !== "orig") face.push([SURGERY.name, SURGERY.price]);
   FACEOPT.forEach(it => {
-    if (it.id === "surgery" && S.base === "orig") return;
     const n = S.v[it.id]||0; if (!n) return;
     face.push([it.type==="num" ? `${it.name} ×${n}` : it.name, it.price*n]);
   });
@@ -393,7 +396,10 @@ function fallback(s, done){
 }
 document.addEventListener("change", e => {
   const t = e.target;
-  if (t.name === "base"){ S.base = t.value; }
+  if (t.dataset.base){
+    S.base = t.checked ? t.dataset.base : "none";
+    document.querySelectorAll("[data-base]").forEach(x => { x.checked = x.dataset.base === S.base; });
+  }
   else if (t.id === "c-mmd"){ S.mmd = t.checked; }
   else if (t.id === "c-tonaFace"){ S.tonaFace = t.checked; }
   else if (t.id === "c-ret"){ S.ret = t.checked; }
