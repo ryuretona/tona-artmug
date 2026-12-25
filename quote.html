@@ -227,7 +227,8 @@ const FACEOPT = [
 const PR = { // [와루도·멜리고·VSF, VRChat] (물리는 PHYSPR)
   first:[35000,25000], hair:[7000,4000], cloth:[7000,4000], merge:[15000,15000], nondedi:[18000,18000],
   closet:[4000,2000], onoff:[4000,2000], magicaFirst:[18000,0], magica:[7000,0],
-  recolor:[3000,3000], texN:[9000,9000], texH:[28000,28000], remote:[18000,0], guide:[35000,0]
+  recolor:[3000,3000], texN:[9000,9000], texH:[28000,28000], remote:[18000,0], guide:[35000,0],
+  pofu:[20000,0], pofuScene:[10000,0]
 };
 const WEAR = [
   {id:"hair", name:"헤어", sub:"개수", type:"num"},
@@ -247,6 +248,8 @@ const TEX = [
   {id:"texH", name:"텍스처 수정 · 고급", sub:"원화 보고 다시 칠하기, 손그림 디테일, 여러 파츠 새로 칠하기", type:"num"},
 ];
 const WARUDO = [
+  {id:"pofu", name:"와루도 포프 세팅 (포스트프로세싱)", sub:"심도·블룸·색감·림 색을 방송 화면에 맞춰 조정 (장면 1개, 배경 파일은 직접 준비)", type:"chk"},
+  {id:"pofuScene", name:"장면 · 분위기 추가", sub:"낮/밤 등 포프 세팅 장면 추가, 개당", type:"num"},
   {id:"guide", name:"와루도 사용법 가이드", sub:"1:1 사용법 안내", type:"chk"},
 ];
 
@@ -296,7 +299,7 @@ function calc(){
   if (S.mmd) face.push(["MMD 대응", mmdPrice()]);
 
   const vrc = S.plat === "vrc", warudo = S.plat === "warudo";
-  const any = [...WEAR, ...PHYS, ...TEX, ...WARUDO].some(it => (S.v[it.id]||0) > 0 && !(vrc && (it.id==="magica"||it.id==="remote"||it.id==="guide")) && !(!warudo && (it.id==="remote"||it.id==="guide")));
+  const any = [...WEAR, ...PHYS, ...TEX, ...WARUDO].some(it => (S.v[it.id]||0) > 0 && !(vrc && (it.id==="magica"||WARUDO.includes(it))) && !(!warudo && WARUDO.includes(it)));
   if (any){
     const platName = {warudo:"와루도 · 멜리고", vsf:"VSF", vrc:"VRChat"}[S.plat];
     if (!S.ret) wear.push([`최초 작업비 (${platName})`, PR.first[pi()]]);
@@ -312,7 +315,7 @@ function calc(){
         wear.push([`${ph.name} 물리 ×${m}`, ph.each*m]);
       }
     }
-    if (warudo) WARUDO.forEach(it => { if (S.v[it.id]) wear.push([it.name, PR[it.id][0]]); });
+    if (warudo) WARUDO.forEach(it => { const n = S.v[it.id]||0; if (n) wear.push([it.type==="num" ? `${it.name} ×${n}` : it.name, PR[it.id][0]*n]); });
   }
   let total = [...face, ...wear].reduce((a, x) => a + x[1], 0);
   let minNote = "";
